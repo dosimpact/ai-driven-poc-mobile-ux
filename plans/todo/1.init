@@ -1,0 +1,214 @@
+# React Mobile Bootstrap Implementation Plan
+
+> **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
+
+**Goal:** `react-mobile` 프로젝트를 Tailwind CSS + Radix UI + shadcn/ui 기반으로 초기 설정하고, 라이트 테마만 지원하며, 데이터/상태 스택을 React Query + Zustand + Axios로 표준화한다.
+
+**Architecture:** 기존 Vite + React + TS 앱을 기준으로 UI 레이어(shadcn/ui, Radix), 스타일 레이어(Tailwind), 데이터 레이어(axios API client + React Query), 전역 상태 레이어(Zustand)를 분리한다. 테마는 다크 모드 토글 로직을 제거하고 라이트 전용 CSS 변수만 유지한다.
+
+**Tech Stack:** React 19, TypeScript, Vite, Tailwind CSS, Radix UI, shadcn/ui, @tanstack/react-query, zustand, axios
+
+---
+
+### Task 1: Baseline 확인 및 의존성 설치
+
+**Files:**
+- Modify: `react-mobile/package.json`
+- Modify: `react-mobile/pnpm-lock.yaml`
+
+**Step 1: 현재 베이스라인 확인**
+
+Run: `cd react-mobile && pnpm lint && pnpm build`
+Expected: 기존 코드 기준 lint/build 성공
+
+**Step 2: 스타일/UI/데이터 스택 의존성 설치**
+
+Run: `cd react-mobile && pnpm add @tanstack/react-query zustand axios class-variance-authority clsx tailwind-merge lucide-react @radix-ui/react-slot`
+Expected: dependencies에 패키지 추가
+
+Run: `cd react-mobile && pnpm add -D tailwindcss postcss autoprefixer`
+Expected: devDependencies에 Tailwind 관련 패키지 추가
+
+**Step 3: 커밋**
+
+```bash
+cd react-mobile
+git add package.json pnpm-lock.yaml
+git commit -m "chore(init): add ui and data stack dependencies"
+```
+
+### Task 2: Tailwind + shadcn 초기 설정
+
+**Files:**
+- Create: `react-mobile/tailwind.config.ts`
+- Create: `react-mobile/postcss.config.js`
+- Create: `react-mobile/components.json`
+- Modify: `react-mobile/src/index.css`
+- Modify: `react-mobile/tsconfig.app.json`
+- Modify: `react-mobile/vite.config.ts`
+
+**Step 1: Tailwind 설정 파일 생성**
+
+Create `tailwind.config.ts` with `content` including `./index.html` and `./src/**/*.{ts,tsx}`.
+
+**Step 2: PostCSS 설정 생성**
+
+Create `postcss.config.js` with `tailwindcss` + `autoprefixer` plugins.
+
+**Step 3: shadcn 초기화 설정 작성**
+
+Create `components.json` (typescript, style 기본값, alias: `@/components`, `@/lib`).
+
+**Step 4: 전역 CSS에 Tailwind layer와 라이트 토큰 정의**
+
+Update `src/index.css`:
+- `@tailwind base; @tailwind components; @tailwind utilities;`
+- 라이트 테마 CSS 변수(`:root`)만 선언
+- `.dark` 관련 블록은 추가하지 않음
+
+**Step 5: 경로 alias 정합성 반영**
+
+Update `tsconfig.app.json` and `vite.config.ts` to support `@/* -> ./src/*`.
+
+**Step 6: 검증**
+
+Run: `cd react-mobile && pnpm lint && pnpm build`
+Expected: 성공
+
+**Step 7: 커밋**
+
+```bash
+cd react-mobile
+git add tailwind.config.ts postcss.config.js components.json src/index.css tsconfig.app.json vite.config.ts
+git commit -m "chore(ui): configure tailwind and shadcn base"
+```
+
+### Task 3: shadcn + Radix 컴포넌트 베이스 추가
+
+**Files:**
+- Create: `react-mobile/src/lib/utils.ts`
+- Create: `react-mobile/src/components/ui/button.tsx`
+- Create: `react-mobile/src/components/ui/card.tsx`
+- Modify: `react-mobile/src/App.tsx`
+
+**Step 1: 공통 유틸 추가**
+
+Create `src/lib/utils.ts` with `cn()` helper (`clsx` + `tailwind-merge`).
+
+**Step 2: shadcn 스타일 기본 컴포넌트 추가**
+
+Create `button.tsx`, `card.tsx` using `class-variance-authority` and Radix Slot pattern.
+
+**Step 3: App에서 샘플 렌더링으로 동작 확인**
+
+Update `src/App.tsx` to render `Card` + `Button` sample UI.
+
+**Step 4: 검증**
+
+Run: `cd react-mobile && pnpm lint && pnpm build`
+Expected: 성공
+
+**Step 5: 커밋**
+
+```bash
+cd react-mobile
+git add src/lib/utils.ts src/components/ui/button.tsx src/components/ui/card.tsx src/App.tsx
+git commit -m "feat(ui): add shadcn radix base components"
+```
+
+### Task 4: 라이트 테마 전용 강제
+
+**Files:**
+- Modify: `react-mobile/src/main.tsx`
+- Modify: `react-mobile/src/index.css`
+
+**Step 1: 다크 모드 관련 로직 제거 규칙 적용**
+
+Ensure there is no theme provider, media-query dark switch, or `.dark` class usage.
+
+**Step 2: 라이트 고정 처리**
+
+In `main.tsx`, enforce `document.documentElement.classList.remove('dark')` at bootstrap (if any legacy class exists).
+
+**Step 3: 검증**
+
+Run: `cd react-mobile && rg "dark|ThemeProvider|prefers-color-scheme" src`
+Expected: `.dark` 테마 토글 구현 없음 (필요한 주석/문자열 제외)
+
+Run: `cd react-mobile && pnpm lint && pnpm build`
+Expected: 성공
+
+**Step 4: 커밋**
+
+```bash
+cd react-mobile
+git add src/main.tsx src/index.css
+git commit -m "feat(theme): enforce light-only theme"
+```
+
+### Task 5: React Query + Axios + Zustand 애플리케이션 골격 적용
+
+**Files:**
+- Create: `react-mobile/src/lib/http.ts`
+- Create: `react-mobile/src/lib/query-client.ts`
+- Create: `react-mobile/src/store/app-store.ts`
+- Modify: `react-mobile/src/main.tsx`
+- Modify: `react-mobile/src/App.tsx`
+
+**Step 1: Axios 인스턴스 생성**
+
+Create `src/lib/http.ts` with `baseURL`, timeout, and basic response interceptor.
+
+**Step 2: QueryClient 생성**
+
+Create `src/lib/query-client.ts` with sane defaults (`retry`, `staleTime`).
+
+**Step 3: Zustand 스토어 생성**
+
+Create `src/store/app-store.ts` with minimal UI/app state example.
+
+**Step 4: Provider 연결**
+
+Wrap app in `QueryClientProvider` in `src/main.tsx`.
+
+**Step 5: App에서 샘플 사용**
+
+Update `src/App.tsx` to read/write one Zustand state and one query scaffold (mock endpoint-safe).
+
+**Step 6: 검증**
+
+Run: `cd react-mobile && pnpm lint && pnpm build`
+Expected: 성공
+
+**Step 7: 커밋**
+
+```bash
+cd react-mobile
+git add src/lib/http.ts src/lib/query-client.ts src/store/app-store.ts src/main.tsx src/App.tsx
+git commit -m "feat(core): wire react-query zustand axios"
+```
+
+### Task 6: 최종 검증 및 문서 정리
+
+**Files:**
+- Modify: `react-mobile/README.md`
+
+**Step 1: README 실행/스택 업데이트**
+
+Add sections for:
+- setup commands
+- light-only theme policy
+- stack usage guide (React Query, Zustand, Axios)
+
+**Step 2: 최종 검증**
+
+Run: `cd react-mobile && pnpm lint && pnpm build && pnpm preview --host 127.0.0.1 --port 4173`
+Expected: lint/build 성공, preview 실행
+
+**Step 3: 커밋**
+
+```bash
+cd react-mobile
+git add README.md
+git commit -m "docs: document bootstrap and architecture decisions"
+```
