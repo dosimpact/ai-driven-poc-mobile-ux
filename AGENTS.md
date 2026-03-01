@@ -6,7 +6,7 @@ This repository currently has one runnable app in `react-mobile/` (React + TypeS
 - `react-mobile/public/`: static files served as-is
 - `react-mobile/dist/`: production build output (generated)
 - `references/superpowers/`: reference docs, skills, and test scripts for agent workflows
-- `plans/`: planning artifacts and notes
+- `.agents/plans/`: planning artifacts and notes
 
 Keep feature code under `react-mobile/src/` and colocate assets with the feature when practical.
 
@@ -53,7 +53,7 @@ Git history is not available in this workspace snapshot, so use this convention 
 
 ## Agent Workflow (Todo/Done)
 - Default implementation target is `react-mobile/` unless you explicitly say otherwise.
-- You (the user) define implementation plans in `plans/todo`.
-- The agent executes items from `plans/todo` in order, unless you reprioritize.
-- When an item is completed, move it to `plans/done` (or add an equivalent completion entry there).
+- You (the user) define implementation .agents/plans in `.agents/plans/todo`.
+- The agent executes items from `.agents/plans/todo` in order, unless you reprioritize.
+- When an item is completed, move it to `.agents/plans/done` (or add an equivalent completion entry there).
 - Keep both files current as part of normal task execution so progress is visible across sessions.

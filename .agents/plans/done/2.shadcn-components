@@ -1,0 +1,24 @@
+# Done — 2.shadcn-components
+
+## 완료 요약
+- shadcn 컴포넌트 manifest(18개) 기반 배치 설치 스크립트를 작성하고 실행했습니다.
+- 설치 대상: accordion, alert, alert-dialog, avatar, badge, breadcrumb, button, card, checkbox, dialog, dropdown-menu, input, label, popover, select, tabs, textarea, tooltip.
+- `pnpm dlx shadcn@latest add` 명령은 배치 단위(10/8)로 실행하며, 실패 시 즉시 중단하도록 구현했습니다.
+- 실행 로그: `react-mobile/.shadcn-components.log`
+
+## 발견/조치
+- 1차 실행에서 `components.json` alias 설정 오류로 설치가 실패했습니다.
+  - 조치: `react-mobile/components.json`의 alias 설정 정리
+- 초기 2차 실행에서는 shadcn CLI가 `@/components/ui` 경로에 파일을 생성하는 현상을 확인했습니다.
+  - 조치: 생성 파일을 `react-mobile/src/components/ui`로 이동하고, 잔존 디렉토리는 `.shadcn-components-legacy-aliasdir`로 분리 보관
+
+## 결과
+- `react-mobile/src/components/ui` 현재 18개 shadcn 컴포넌트가 정리됨
+  - accordion.tsx, alert.tsx, alert-dialog.tsx, avatar.tsx, badge.tsx, breadcrumb.tsx
+  - button.tsx, card.tsx, checkbox.tsx, dialog.tsx, dropdown-menu.tsx
+  - input.tsx, label.tsx, popover.tsx, select.tsx, tabs.tsx, textarea.tsx, tooltip.tsx
+- 실패/보류: 없음 (현재 설치 완료)
+
+## 참고 실행 기록
+- `bash react-mobile/scripts/shadcn-install.sh --dry-run --batch-size 10`
+- `bash react-mobile/scripts/shadcn-install.sh --batch-size 10`

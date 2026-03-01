@@ -1,0 +1,14 @@
+# Done — 2.shadcn-components
+
+- `plans/todo/2.shadcn-components`를 기준 manifest로 정리 후 배치 설치 프로세스를 구성
+- `react-mobile/scripts/shadcn-install.sh` 생성
+  - `--dry-run`, `--batch-size` 지원
+  - 실패 시 즉시 중단 + 배치 단위 로그 기록
+- `react-mobile/.shadcn-components.log`로 설치 추적 저장
+- shadcn 컴포넌트 18개 설치(실패 없음)
+  - accordion, alert, alert-dialog, avatar, badge, breadcrumb
+  - button, card, checkbox, dialog, dropdown-menu, input, label
+  - popover, select, tabs, textarea, tooltip
+- 초기 alias 오동작(컴포넌트 생성 경로)으로 인한 실패를 `components.json` 정합 수정 및 legacy 산출물 정리로 대응
+- `react-mobile/.shadcn-components-legacy-aliasdir`는 git ignore 처리해 추적 제외
+- 최종 검증: `pnpm lint && pnpm build` 통과
