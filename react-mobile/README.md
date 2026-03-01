@@ -1,73 +1,46 @@
-# React + TypeScript + Vite
+# React Mobile Bootstrap
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + TypeScript + Vite 시작점 프로젝트입니다.
+현재 `1.init` 계획 기반으로 다음 스택이 기본 설정되어 있습니다.
 
-Currently, two official plugins are available:
+- Tailwind CSS + shadcn/ui + Radix UI
+- React Query + Zustand + Axios
+- 라이트 테마 전용
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Setup
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+cd react-mobile
+pnpm install
+pnpm lint
+pnpm build
+pnpm preview --host 127.0.0.1 --port 4173
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Light-only theme policy
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- 다크 테마 토글/전환 로직은 두지 않습니다.
+- `src/index.css` 에서는 라이트 테마 토큰(`:root`)만 정의하며 `.dark` 블록을 사용하지 않습니다.
+- 런타임 부트스트랩에서 `document.documentElement.classList.remove('dark')`로 라이트만 유지합니다.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Stack usage guide
+
+### Tailwind/shadcn
+
+- `tailwind.config.ts`와 `postcss.config.js`를 통해 Tailwind 엔진을 구성합니다.
+- 공통 UI는 `src/components/ui` 에 두고, `cn()` 유틸은 `src/lib/utils.ts`에서 제공합니다.
+
+### React Query
+
+- `src/lib/query-client.ts` 에 QueryClient를 정의하고,
+- `src/main.tsx`에서 `QueryClientProvider`로 앱 전체를 감쌉니다.
+
+### Zustand
+
+- `src/store/app-store.ts`에 최소 상태 예시(`count`, `note`)가 있습니다.
+- `App.tsx`에서 selector 패턴으로 상태를 읽고 갱신합니다.
+
+### Axios
+
+- `src/lib/http.ts`에서 API 클라이언트를 생성하고 응답 인터셉터를 등록합니다.
+- `App.tsx` 예시 쿼리는 이 클라이언트로 `/todos/1`을 호출합니다.
