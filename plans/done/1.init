@@ -1,9 +1,0 @@
-# Done — 1.init
-
-- react-mobile 패키지에 `@tanstack/react-query`, `zustand`, `axios`, `class-variance-authority`, `clsx`, `tailwind-merge`, `lucide-react`, `@radix-ui/react-slot`, `tailwindcss`, `postcss`, `autoprefixer` 의존성 반영
-- Tailwind/Shadcn 기본 설정 구성
-- `cn` 유틸과 shadcn 기반 Button/Card 컴포넌트 추가
-- 라이트 테마 전용 CSS 토큰 및 global style 적용
-- Axios/QueryClient/Zustand 스토어 골격 구현 및 QueryClientProvider 연결
-- 샘플 Query/Zustand 사용 예제를 App에 적용
-- README 실행/아키텍처 정책 문서화
