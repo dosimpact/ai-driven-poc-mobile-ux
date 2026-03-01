@@ -27,6 +27,7 @@ pnpm lint && pnpm build
 ## Coding Style & Naming Conventions
 - Language: TypeScript + React function components.
 - Styling: Use Tailwind CSS as the default for all UI implementation. Use custom CSS only when Tailwind alone is insufficient.
+- Data visualization rule: Use shadcn-style chart implementation (`recharts` + shared chart/ui patterns) for all charts/graphs. Do not introduce custom SVG chart rendering unless explicitly approved.
 - Indentation: 2 spaces; keep semicolon-free style consistent with existing files.
 - Components: `PascalCase` file and symbol names (e.g., `UserCard.tsx`).
 - Variables/functions: `camelCase`; constants: `UPPER_SNAKE_CASE` only when truly constant.

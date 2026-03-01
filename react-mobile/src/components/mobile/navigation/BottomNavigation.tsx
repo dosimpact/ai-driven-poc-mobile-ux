@@ -1,4 +1,4 @@
-import { Bell, BarChart3, Home, Megaphone, UserCircle } from 'lucide-react'
+import { Bell, BarChart3, Home, Megaphone } from 'lucide-react'
 
 const items = [
   { id: 'dashboard', label: '대시보드', icon: Home },
